@@ -1,3 +1,5 @@
+import '../styles/comparisonTable.css';
+
 export default function ComparisonTable({ teamA, teamB }) {
 
     const teamOne = teamA.record.items[0];
@@ -12,8 +14,8 @@ export default function ComparisonTable({ teamA, teamB }) {
     const teamBAveragePoints = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsFor')?.value);
     const teamAAveragePointsAgainst = Math.floor(teamOne.stats.find(s => s.name === 'avgPointsAgainst')?.value);
     const teamBAveragePointsAgainst = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsAgainst')?.value);
-    const teamAWinPercentage = Math.floor(teamOne.stats.find(s => s.name === 'winPercent')?.value);
-    const teamBWinPercentage = Math.floor(teamTwo.stats.find(s => s.name === 'winPercent')?.value);
+    const teamAWinPercentage = (teamOne.stats.find(s => s.name === 'winPercent')?.value * 100).toFixed(1);
+    const teamBWinPercentage = (teamTwo.stats.find(s => s.name === 'winPercent')?.value * 100).toFixed(1);
     const teamAWins = Math.floor(teamOne.stats.find(s => s.name === 'wins')?.value);
     const teamBWins = Math.floor(teamTwo.stats.find(s => s.name === 'wins')?.value);
     const teamALoses = Math.floor(teamOne.stats.find(s => s.name === 'losses')?.value);
@@ -21,33 +23,67 @@ export default function ComparisonTable({ teamA, teamB }) {
     const teamAWinStreak = Math.floor(teamOne.stats.find(s => s.name === 'streak')?.value);
     const teamBWinStreak = Math.floor(teamTwo.stats.find(s => s.name === 'streak')?.value);
 
-
     return (
-        <div>
-            <div>{teamAName}, {teamALogo}</div>
-            <div>{teamBName}, {teamBLogo}</div>
+        <div className="comparison-table">
 
-            <div>
-                <span>{teamARecord}</span>
-                <span>{teamAAveragePoints}</span>
-                <span>{teamAAveragePointsAgainst}</span>
-                <span>{teamAWins}</span>
-                <span>{teamALoses}</span>
-                <span>{teamAWinStreak}</span>
-                <span>{teamAWinPercentage}</span>
+            {/* Team headers */}
+            <div className="comparison-table__header">
+                <div className="comparison-table__team comparison-table__team--a">
+                    <img className="comparison-table__logo" src={teamALogo} alt={teamAName} />
+                    <div className="comparison-table__team-info">
+                        <span className="comparison-table__team-name">{teamAName}</span>
+                        <span className="comparison-table__record">{teamARecord}</span>
+                    </div>
+                </div>
 
+                <div className="comparison-table__vs">VS</div>
 
-                <span>{teamBRecord}</span>
-                <span>{teamBAveragePoints}</span>
-                <span>{teamBAveragePointsAgainst}</span>
-                <span>{teamBWins}</span>
-                <span>{teamBLoses}</span>
-                <span>{teamBWinStreak}</span>
-                <span>{teamBWinPercentage}</span>
-
+                <div className="comparison-table__team comparison-table__team--b">
+                    <div className="comparison-table__team-info comparison-table__team-info--right">
+                        <span className="comparison-table__team-name">{teamBName}</span>
+                        <span className="comparison-table__record">{teamBRecord}</span>
+                    </div>
+                    <img className="comparison-table__logo" src={teamBLogo} alt={teamBName} />
+                </div>
             </div>
 
+            {/* Stat rows */}
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamAAveragePoints > teamBAveragePoints ? 'stat-row__value--winner' : ''}`}>{teamAAveragePoints}</span>
+                <span className="stat-row__label">PPG</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBAveragePoints > teamAAveragePoints ? 'stat-row__value--winner' : ''}`}>{teamBAveragePoints}</span>
+            </div>
+
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamAAveragePointsAgainst < teamBAveragePointsAgainst ? 'stat-row__value--winner' : ''}`}>{teamAAveragePointsAgainst}</span>
+                <span className="stat-row__label">OPP PPG</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBAveragePointsAgainst < teamAAveragePointsAgainst ? 'stat-row__value--winner' : ''}`}>{teamBAveragePointsAgainst}</span>
+            </div>
+
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamAWins > teamBWins ? 'stat-row__value--winner' : ''}`}>{teamAWins}</span>
+                <span className="stat-row__label">Wins</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBWins > teamAWins ? 'stat-row__value--winner' : ''}`}>{teamBWins}</span>
+            </div>
+
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamALoses < teamBLoses ? 'stat-row__value--winner' : ''}`}>{teamALoses}</span>
+                <span className="stat-row__label">Losses</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBLoses < teamALoses ? 'stat-row__value--winner' : ''}`}>{teamBLoses}</span>
+            </div>
+
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamAWinStreak > teamBWinStreak ? 'stat-row__value--winner' : ''}`}>{teamAWinStreak}</span>
+                <span className="stat-row__label">Streak</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBWinStreak > teamAWinStreak ? 'stat-row__value--winner' : ''}`}>{teamBWinStreak}</span>
+            </div>
+
+            <div className="stat-row">
+                <span className={`stat-row__value ${teamAWinPercentage > teamBWinPercentage ? 'stat-row__value--winner' : ''}`}>{teamAWinPercentage}%</span>
+                <span className="stat-row__label">Win %</span>
+                <span className={`stat-row__value stat-row__value--right ${teamBWinPercentage > teamAWinPercentage ? 'stat-row__value--winner' : ''}`}>{teamBWinPercentage}%</span>
+            </div>
 
         </div>
-    )
+    );
 }

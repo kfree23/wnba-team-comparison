@@ -24,11 +24,24 @@ export default function App() {
   }
 
   return (
-    <div>
-      <TeamSlot teams={teams} value={teamAId} onChange={(e) => setTeamAId(e.target.value)}/>
-      <TeamSlot teams={teams} value={teamBId} onChange={(e) => setTeamBId(e.target.value)}/>
-      {teamAData && teamBData && <ComparisonTable teamA={teamAData} teamB={teamBData}/>}
+  <div className="app">
+    <div className="app__header">
+      <p className="app__title">War Room</p>
+      <h1 className="app__subtitle">WNBA Team Comparison</h1>
     </div>
-  )
+    <div className="slot-row">
+      <div className="team-slot">
+        <p className="team-slot__label">Team A</p>
+        <TeamSlot teams={teams} value={teamAId} onChange={(e) => setTeamAId(e.target.value)} />
+      </div>
+      <div className="slot-row__divider">VS</div>
+      <div className="team-slot">
+        <p className="team-slot__label">Team B</p>
+        <TeamSlot teams={teams} value={teamBId} onChange={(e) => setTeamBId(e.target.value)} />
+      </div>
+    </div>
+    {teamAData && teamBData && <ComparisonTable teamA={teamAData} teamB={teamBData} />}
+  </div>
+)
 
 }
