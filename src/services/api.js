@@ -1,4 +1,4 @@
-const BASE_URL = 'https://site.api.espn.com/apis/site/v2/sports/basketball/wnba';
+const BASE_URL = '/api/apis/site/v2/sports/basketball/wnba';
 
 
 export async function fetchTeams() {
