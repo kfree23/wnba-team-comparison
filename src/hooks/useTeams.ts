@@ -3,7 +3,7 @@ import { fetchTeams } from '../services/api';
 
 function useTeams() {
     const [teams, setTeams] = useState([]);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<null | string>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
