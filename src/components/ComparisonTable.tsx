@@ -1,6 +1,23 @@
 import '../styles/comparisonTable.css';
 
-export default function ComparisonTable({ teamA, teamB }) {
+interface Team {
+    displayName: string;
+    name: string;
+    location: string;
+    logos: {href: string}[];
+    record: {
+        items: {
+            summary: string,
+            stats: {
+                name: string,
+                value: number
+            }[]
+        }[];
+    };
+}
+
+
+export default function ComparisonTable({ teamA, teamB }: {teamA : Team; teamB: Team}) {
 
     const teamOne = teamA.record.items[0];
     const teamTwo = teamB.record.items[0];
@@ -10,18 +27,18 @@ export default function ComparisonTable({ teamA, teamB }) {
     const teamBLogo = teamB.logos[1].href;
     const teamARecord = teamA.record.items[0].summary;
     const teamBRecord = teamB.record.items[0].summary;
-    const teamAAveragePoints = Math.floor(teamOne.stats.find(s => s.name === 'avgPointsFor')?.value);
-    const teamBAveragePoints = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsFor')?.value);
-    const teamAAveragePointsAgainst = Math.floor(teamOne.stats.find(s => s.name === 'avgPointsAgainst')?.value);
-    const teamBAveragePointsAgainst = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsAgainst')?.value);
-    const teamAWinPercentage = (teamOne.stats.find(s => s.name === 'winPercent')?.value * 100).toFixed(1);
-    const teamBWinPercentage = (teamTwo.stats.find(s => s.name === 'winPercent')?.value * 100).toFixed(1);
-    const teamAWins = Math.floor(teamOne.stats.find(s => s.name === 'wins')?.value);
-    const teamBWins = Math.floor(teamTwo.stats.find(s => s.name === 'wins')?.value);
-    const teamALoses = Math.floor(teamOne.stats.find(s => s.name === 'losses')?.value);
-    const teamBLoses = Math.floor(teamTwo.stats.find(s => s.name === 'losses')?.value);
-    const teamAWinStreak = Math.floor(teamOne.stats.find(s => s.name === 'streak')?.value);
-    const teamBWinStreak = Math.floor(teamTwo.stats.find(s => s.name === 'streak')?.value);
+    const teamAAveragePoints = Math.floor(teamOne.stats.find(s => s.name === 'avgPointsFor')?.value ?? 0);
+    const teamBAveragePoints = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsFor')?.value ?? 0);
+    const teamAAveragePointsAgainst = Math.floor(teamOne.stats.find(s => s.name === 'avgPointsAgainst')?.value ?? 0);
+    const teamBAveragePointsAgainst = Math.floor(teamTwo.stats.find(s => s.name === 'avgPointsAgainst')?.value ?? 0);
+    const teamAWinPercentage = ((teamOne.stats.find(s => s.name === 'winPercent')?.value ?? 0) * 100).toFixed(1);
+    const teamBWinPercentage = ((teamTwo.stats.find(s => s.name === 'winPercent')?.value ?? 0) * 100).toFixed(1);
+    const teamAWins = Math.floor(teamOne.stats.find(s => s.name === 'wins')?.value ?? 0);
+    const teamBWins = Math.floor(teamTwo.stats.find(s => s.name === 'wins')?.value ?? 0);
+    const teamALoses = Math.floor(teamOne.stats.find(s => s.name === 'losses')?.value ?? 0);
+    const teamBLoses = Math.floor(teamTwo.stats.find(s => s.name === 'losses')?.value ?? 0);
+    const teamAWinStreak = Math.floor(teamOne.stats.find(s => s.name === 'streak')?.value ?? 0);
+    const teamBWinStreak = Math.floor(teamTwo.stats.find(s => s.name === 'streak')?.value ?? 0);
 
     return (
         <div className="comparison-table">
