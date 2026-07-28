@@ -1,4 +1,10 @@
-export default function StateWrapper({ type, message }) {
+interface StateWrapperProps {
+    type: string;
+    message?: string | null
+}
+
+
+export default function StateWrapper({ type, message }: StateWrapperProps) {
     if (type === 'loading') return (
         <div className="state-wrapper">
             <div className="state-wrapper__spinner" />

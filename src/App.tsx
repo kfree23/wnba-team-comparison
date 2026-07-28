@@ -10,8 +10,8 @@ import './styles/App.css';
 export default function App() {
 
   const { teams, loading: teamsLoading, error: teamsError } = useTeams();
-  const [teamAId, setTeamAId] = useState(null);
-  const [teamBId, setTeamBId] = useState(null);
+  const [teamAId, setTeamAId] = useState<string | null>(null);
+  const [teamBId, setTeamBId] = useState<string | null>(null);
   const { teamData: teamAData, loading: teamADataLoading, error: teamAError } = useTeamsData(teamAId);
   const { teamData: teamBData, loading: teamBDataLoading, error: teamBError } = useTeamsData(teamBId);
 
@@ -20,7 +20,7 @@ export default function App() {
   }
 
   if (teamsError) {
-    return <StateWrapper type='error' />
+    return <StateWrapper type='error' message={teamsError}/>
   }
 
   return (
@@ -32,12 +32,12 @@ export default function App() {
     <div className="slot-row">
       <div className="team-slot">
         <p className="team-slot__label">Team A</p>
-        <TeamSlot teams={teams} value={teamAId} onChange={(e) => setTeamAId(e.target.value)} />
+        <TeamSlot teams={teams} value={teamAId} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setTeamAId(e.target.value)} />
       </div>
       <div className="slot-row__divider">VS</div>
       <div className="team-slot">
         <p className="team-slot__label">Team B</p>
-        <TeamSlot teams={teams} value={teamBId} onChange={(e) => setTeamBId(e.target.value)} />
+        <TeamSlot teams={teams} value={teamBId} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setTeamBId(e.target.value)} />
       </div>
     </div>
     {teamAData && teamBData && <ComparisonTable teamA={teamAData} teamB={teamBData} />}
