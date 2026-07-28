@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { fetchTeamsById } from '../services/api';
 
 
-function useTeamsData(id) {
+function useTeamsData(id: string | null) {
 
 const [ teamData, setTeamData ] = useState(null);
-const [ error, setError ] = useState(null);
+const [ error, setError ] = useState<null | string>(null);
 const [ loading, setLoading ] = useState(false);
     
     useEffect(() => {
