@@ -1,18 +1,36 @@
-# React + Vite
+# WNBA Team Comparison
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A side-by-side team comparison tool for the 2026 WNBA season. Pick any two teams and instantly see how they stack up across six key stats, with the better number highlighted.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Compare any two WNBA teams side by side
+- Stats covered: PPG, OPP PPG, Wins, Losses, Win %, Streak
+- Winner highlighted in each stat row
+- Team logos and season records
+- Loads team roster from live ESPN data on mount
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React
+- TypeScript
+- CSS
+- ESPN unofficial API (no key required)
 
-Note: This will impact Vite dev & build performances.
+## Live Demo
 
-## Expanding the ESLint configuration
+https://wnba-team-comparison.vercel.app/
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Screenshot
+
+<img width="1005" height="784" alt="Screenshot 2026-07-31 at 3 18 16 PM" src="https://github.com/user-attachments/assets/626e64a3-460a-4d39-a8f8-6b3a040b6a50" />
+
+
+## Running Locally
+
+```bash
+git clone https://github.com/kfree23/wnba-comparison
+cd wnba-comparison
+npm install
+npm run dev
+```
